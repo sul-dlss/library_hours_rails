@@ -32,6 +32,7 @@ group :development, :test do
 
   gem 'capybara', '>= 3.26'
   gem 'factory_bot_rails'
+  gem 'herb', '~> 0.10'
   gem 'rails-controller-testing'
   gem 'rspec-rails'
 

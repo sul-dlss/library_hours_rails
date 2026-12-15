@@ -1,10 +1,10 @@
-<%= form_with model: @term do |f| %>
-  <% if @term.errors.any? %>
+<%= form_with model: term do |f| %>
+  <% if term.errors.any? %>
     <div id="error_explanation">
-      <h2><%= pluralize(@term.errors.count, "error") %> prohibited this term from being saved:</h2>
+      <h2><%= pluralize(term.errors.count, "error") %> prohibited this term from being saved:</h2>
 
       <ul>
-      <% @term.errors.full_messages.each do |message| %>
+      <% term.errors.full_messages.each do |message| %>
         <li><%= message %></li>
       <% end %>
       </ul>
@@ -23,7 +23,7 @@
 
   <div class="form-check">
     <p>Type</p>
-    <%= f.radio_button :holiday, false, class: "form-check-input"%>
+    <%= f.radio_button :holiday, false, class: "form-check-input" %>
     <%= f.label :holiday_false, "Quarter or Intersession" %>
     <%= f.radio_button :holiday, true, class: "form-check-label" %>
     <%= f.label :holiday_true, "Holiday" %>

@@ -1,9 +1,9 @@
-<%= form_with model: @library, data: { controller: 'nested-form', nested_form_selector_value: '.inner-container' } do |form| %>
-  <% if @library.errors.any? %>
+<%= form_with model: library, data: { controller: 'nested-form', nested_form_selector_value: '.inner-container' } do |form| %>
+  <% if library.errors.any? %>
     <div id="error_explanation">
-      <h2><%= pluralize(@library.errors.count, "error") %> prohibited this library from being saved:</h2>
+      <h2><%= pluralize(library.errors.count, "error") %> prohibited this library from being saved:</h2>
       <ul>
-      <% @library.errors.full_messages.each do |message| %>
+      <% library.errors.full_messages.each do |message| %>
         <li><%= message %></li>
       <% end %>
       </ul>
@@ -12,7 +12,7 @@
 
   <div class="mb-3">
     <%= form.label :name, "Name:", class: 'form-label' %>
-    <%= form.text_field :name, class: 'form-control'%>
+    <%= form.text_field :name, class: 'form-control' %>
   </div>
 
   <div class="mb-3">
@@ -36,16 +36,16 @@
     <%= form.fields_for :locations do |locations_form| %>
         <li class="inner-container border-bottom border-dark-subtle my-3 py-3">
           <div class="mb-3">
-            <%= locations_form.label :name, "Name:", required: true, class: 'form-label'  %>
-            <%= locations_form.text_field :name, class: 'form-control'%>
+            <%= locations_form.label :name, "Name:", required: true, class: 'form-label' %>
+            <%= locations_form.text_field :name, class: 'form-control' %>
           </div>
           <div class="mb-3">
-            <%= locations_form.label :slug, "Slug:", required: true, class: 'form-label'  %>
-            <%= locations_form.text_field :slug, class: 'form-control'%>
+            <%= locations_form.label :slug, "Slug:", required: true, class: 'form-label' %>
+            <%= locations_form.text_field :slug, class: 'form-control' %>
           </div>
           <div class="mb-3">
-            <%= locations_form.label :note, "Note:", class: 'form-label'  %>
-            <%= locations_form.text_field :note, class: 'form-control'%>
+            <%= locations_form.label :note, "Note:", class: 'form-label' %>
+            <%= locations_form.text_field :note, class: 'form-control' %>
           </div>
           <div class="form-check">
             <%= locations_form.check_box :keeps_hours, class: "form-check-input" %>
@@ -63,11 +63,11 @@
         </li>
     <% end %>
   </ul>
-  <template data-nested-form-target='template'>
+  <template data-nested-form-target="template">
     <%= form.fields_for :locations, Location.new, child_index: 'TEMPLATE_RECORD' do |locations_form| %>
       <li class="inner-container">
         <%= locations_form.label :name, "Name:", required: true %>
-        <%= locations_form.text_field :name, class: 'form-control'%>
+        <%= locations_form.text_field :name, class: 'form-control' %>
         <div class="form-check">
           <%= locations_form.check_box :keeps_hours, class: "form-check-input" %>
           <%= locations_form.label :keeps_hours, "Keeps hours", class: "form-check-label" %>

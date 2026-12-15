@@ -19,5 +19,5 @@
   </div>
 </div>
 
-<%= render 'libraries/range' %>
-<%= render partial: 'libraries/location_hours', locals: { locations: [@location] } %>
+<%= render 'libraries/range', range: @range %>
+<%= render partial: 'libraries/location_hours', locals: { locations: [@location], range: @range } %>

@@ -1,10 +1,10 @@
-<%= form_with model: [@location.library, @location] do |f| %>
-  <% if @location.errors.any? %>
+<%= form_with model: [location.library, location] do |f| %>
+  <% if location.errors.any? %>
     <div id="error_explanation">
-      <h2><%= pluralize(@location.errors.count, "error") %> prohibited this location from being saved:</h2>
+      <h2><%= pluralize(location.errors.count, "error") %> prohibited this location from being saved:</h2>
 
       <ul>
-      <% @location.errors.full_messages.each do |message| %>
+      <% location.errors.full_messages.each do |message| %>
         <li><%= message %></li>
       <% end %>
       </ul>
@@ -13,7 +13,7 @@
 
   <div class="mb-3">
     <%= f.label :name, "Name:" %>
-    <%= f.text_field :name, class: 'form-control'%>
+    <%= f.text_field :name, class: 'form-control' %>
   </div>
 
   <div class="mb-3">
