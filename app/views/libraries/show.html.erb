@@ -22,7 +22,7 @@
   </div>
 <% end %>
 
-<%= render 'range', range: @range %>
+<%= render DateRangeComponent.new(range: @range, scope: [@library]) %>
 <%= render partial: 'location_hours', locals: { locations: @library.locations, range: @range } %>
 
 <% if current_user && current_user.superadmin? %>

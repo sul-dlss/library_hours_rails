@@ -1,6 +1,6 @@
 <% breadcrumb :root %>
 
-<%= render 'range', range: @range %>
+<%= render DateRangeComponent.new(range: @range) %>
 <% @libraries.each do |library| %>
   <div class="row library-row" itemscope itemtype="http://schema.org/Place">
     <div class="col-xs-12 col-lg-3">

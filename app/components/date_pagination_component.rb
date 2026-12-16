@@ -4,11 +4,12 @@
 class DatePaginationComponent < ViewComponent::Base
   delegate :params, to: :helpers
 
-  attr_reader :range
+  attr_reader :range, :scope
 
-  def initialize(range:)
+  def initialize(range:, scope:)
     super()
     @range = range
+    @scope = scope
   end
 
   def previous_week
@@ -21,5 +22,11 @@ class DatePaginationComponent < ViewComponent::Base
     return if range.end.after?(18.months.from_now)
 
     (range.begin + 1.week + 1.day)
+  end
+
+  def week_url(**)
+    return root_url(**) if scope.blank?
+
+    polymorphic_url(scope, **)
   end
 end
