@@ -6,6 +6,7 @@ RSpec.describe 'Feedback form', :js, type: :feature do
   context 'when not logged in' do
     before do
       visit root_path
+      page.current_window.resize_to(1000, 812)
     end
 
     it 'is initially collapsed' do
