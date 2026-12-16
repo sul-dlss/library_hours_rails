@@ -12,10 +12,10 @@
     </tr>
   </thead>
   <tbody>
-    <% locations.with_hours.each do |l| %>
-      <% term_hour = l.term_hours.where(term: term).first || l.term_hours.build(term: term) %>
+    <% locations.with_hours.each do |location| %>
+      <% term_hour = location.term_hours.where(term: term).first || location.term_hours.build(term: term) %>
       <tr>
-        <td class="location-name"><%= link_to l.name, library_location_path(l.library, l) %></td>
+        <td class="location-name"><%= link_to location.name, library_location_path(location.library, location) %></td>
 
         <% [:sunday, :monday, :tuesday, :wednesday, :thursday, :friday, :saturday].each do |day_of_week| %>
           <td class="hours" itemprop="openingHoursSpecification" itemscope itemtype="http://schema.org/OpeningHoursSpecification">

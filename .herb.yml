@@ -1,7 +1,14 @@
+framework: actionview
 linter:
   enabled: true
   rules:
     erb-no-unused-expressions:
       enabled: false
     html-require-script-nonce:
+      enabled: false
+    actionview-prefer-qualified-partial-path:
+      enabled: false
+    actionview-no-implicit-polymorphic-url:
+      enabled: false
+    actionview-no-implicit-partial:
       enabled: false
