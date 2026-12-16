@@ -1,20 +1,9 @@
 <div class="card bg-light date-range d-flex my-3">
   <div class="card-body py-2 row gap-3 gap-lg-0">
-    <div class="align-items-center col-lg-6 col-12 d-flex justify-content-lg-start justify-content-center pager gap-2">
-      <%= link_to params.to_unsafe_h.merge(week: (range.begin - 1.week + 1.day).strftime("%GW%V")) do %>
-        <span class="fas fa-arrow-left" aria-hidden="true"></span>
-        <span class="visually-hidden">Previous</span>
-      <% end unless range.begin.before?(24.months.ago) %>
-      <h2 class="fw-light mb-0 h4"><%= l(range.begin, format: :short) %> – <%= l(range.end, format: :short) %></h2>
-      <%= link_to params.to_unsafe_h.merge(week: (range.begin + 1.week + 1.day).strftime("%GW%V")) do %>
-        <span class="fas fa-arrow-right" aria-hidden="true"></span>
-        <span class="visually-hidden">Next</span>
-      <% end unless range.end.after?(18.months.from_now) %>
-    </div>
+    <%= render DatePaginationComponent.new(range:) %>
 
     <div class="col-lg-6 col-12">
       <%= render DateJumpComponent.new %>
     </div>
-
   </div>
 </div>
