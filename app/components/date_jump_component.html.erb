@@ -11,10 +11,10 @@
       <li class="dropdown-item">
         <h4><%= year %></h4>
       </li>
-      <% terms_for_year.each do |t| %>
-        <li class="dropdown-item"><%= link_to jump_url(week: t.dtstart.strftime("%GW%V")) do %>
-          <%= t.name %>
-          <small><%= l t.dtstart.to_date, format: :short %><%= "-" + l(t.dtend.to_date, format: :short) unless t.dtstart.to_date == t.dtend.to_date %></small>
+      <% terms_for_year.each do |term| %>
+        <li class="dropdown-item"><%= link_to jump_url(week: term.dtstart.strftime("%GW%V")) do %>
+          <%= term.name %>
+          <small><%= l term.dtstart.to_date, format: :short %><%= "-" + l(term.dtend.to_date, format: :short) unless term.dtstart.to_date == term.dtend.to_date %></small>
         <% end %>
         </li>
         <% end %>

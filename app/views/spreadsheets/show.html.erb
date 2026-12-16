@@ -7,9 +7,9 @@
 
 <p><strong>Locations:</strong></p>
 <ul class="list-unstyled compact-alerts">
-  <% @spreadsheet.locations.each do |slug, l| %>
-    <% if l %>
-      <li class="alert alert-success"><%= slug %> : <%= link_to l.library.name, l.library %> / <%= link_to l.name, [l.library, l] %></li>
+  <% @spreadsheet.locations.each do |slug, location| %>
+    <% if location %>
+      <li class="alert alert-success"><%= slug %> : <%= link_to location.library.name, location.library %> / <%= link_to location.name, [location.library, location] %></li>
     <% else %>
       <li class="alert alert-danger"><%= slug %> : unable to find library</li>
     <% end %>

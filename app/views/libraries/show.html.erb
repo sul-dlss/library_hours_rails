@@ -29,8 +29,8 @@
   <% if @library.locations.without_hours.any? %>
   <h2>Other locations</h2>
   <ul class="list-unstyled">
-    <% @library.locations.without_hours.each do |l| %>
-      <li><%= link_to l.name, library_location_path(@library, l) %></li>
+    <% @library.locations.without_hours.each do |location| %>
+      <li><%= link_to location.name, library_location_path(@library, location) %></li>
     <% end %>
     </ul>
   <% end %>
