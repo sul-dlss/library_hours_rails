@@ -18,9 +18,8 @@
         <div class="date-input">
           <label for="jump-date" class="visually-hidden">Jump to:</label>
           <div class="input-group">
-            <input value="<%= Time.zone.today %>" name="date" type="date" class="form-control" id="jump-date" autocomplete="off" data-href="<%= url_for(params.to_unsafe_h.merge(week: "%GW%V")) %>">
+            <input value="<%= Time.zone.today %>" name="date" type="date" class="form-control" id="jump-date" autocomplete="off">
             <input value="Go" type="submit" class="btn btn-primary">
-
           </div>
         </div>
 
