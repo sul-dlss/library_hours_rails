@@ -18,12 +18,12 @@
     <% if current_user && current_user.superadmin? %>
       <%= link_to 'Edit library', edit_library_path(@library), class: 'btn btn-outline-secondary btn-sm' %>
     <% end %>
-    <%= link_to 'Edit hours', library_term_hours_path(@library), class: 'btn btn-outline-secondary btn-sm'%>
+    <%= link_to 'Edit hours', library_term_hours_path(@library), class: 'btn btn-outline-secondary btn-sm' %>
   </div>
 <% end %>
 
-<%= render 'range' %>
-<%= render partial: 'location_hours', locals: { locations: @library.locations } %>
+<%= render 'range', range: @range %>
+<%= render partial: 'location_hours', locals: { locations: @library.locations, range: @range } %>
 
 <% if current_user && current_user.superadmin? %>
   <% if @library.locations.without_hours.any? %>

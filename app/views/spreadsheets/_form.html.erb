@@ -1,10 +1,10 @@
-<%= form_for(@spreadsheet, class: 'form-horizontal') do |f| %>
-  <% if @spreadsheet.errors.any? %>
+<%= form_for(spreadsheet, class: 'form-horizontal') do |f| %>
+  <% if spreadsheet.errors.any? %>
     <div id="error_explanation">
-      <h2><%= pluralize(@spreadsheet.errors.count, "error") %> prohibited this spreadsheet from being saved:</h2>
+      <h2><%= pluralize(spreadsheet.errors.count, "error") %> prohibited this spreadsheet from being saved:</h2>
 
       <ul>
-      <% @spreadsheet.errors.full_messages.each do |message| %>
+      <% spreadsheet.errors.full_messages.each do |message| %>
         <li><%= message %></li>
       <% end %>
       </ul>

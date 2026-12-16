@@ -167,6 +167,8 @@ GEM
     gretel (5.1.0)
       actionview (>= 6.1)
       railties (>= 6.1)
+    herb (0.11.3)
+    herb (0.11.3-x86_64-linux-gnu)
     honeybadger (6.10.3)
       logger
       ostruct
@@ -445,6 +447,7 @@ DEPENDENCIES
   friendly_id
   global_alerts
   gretel
+  herb (~> 0.10)
   honeybadger
   importmap-rails (~> 2.0)
   jbuilder (~> 2.7)

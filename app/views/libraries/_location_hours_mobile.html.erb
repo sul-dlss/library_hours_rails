@@ -4,7 +4,7 @@
     <div class="editable-error-block"></div>
     <thead>
       <tr>
-        <% @range.to_a.each do |d| %>
+        <% range.to_a.each do |d| %>
           <th class="hours <%= 'holiday' if Term.holiday? d %>">
             <% if Term.holiday? d %>
               <div class="holiday-text"><small><%= Term.holidays.for_date(d).first.name %></small></div>
@@ -16,22 +16,22 @@
     </thead>
     <tbody>
         <tr>
-          <% l.hours(@range).each do |calendars| %>
+          <% l.hours(range).each do |calendars| %>
             <td class="hours <%= 'exceptions' if calendars.any?(&:persisted?) %> <%= 'holiday' if Term.holiday? calendars.first.date %>" itemprop="openingHoursSpecification" itemscope itemtype="http://schema.org/OpeningHoursSpecification">
               <div class="d-flex justify-space-between gap-4 <%= Term.holiday?(calendars.first.date) ? 'justify-content-center' : '' %>">
                   <div>
                     <span itemprop="validFrom" content="<%= l calendars.first.date %>" aria-hidden="true"></span>
                     <span itemprop="validThrough" content="<%= l calendars.first.date %>" aria-hidden="true"></span>
-                    <% calendars.each do |d|  %>
+                    <% calendars.each do |d| %>
                     <span data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="<%= [d.summary, d.description].reject(&:blank?).compact.join(" / ") %>">
                       <%= render 'calendars/time', calendar: d %>
                     </span>
+                    <% end %>
                   </div>
                   <% if Term.holiday? calendars.first.date %>
                     <div class="mobile-holiday fw-semibold text-truncate"><%= Term.holidays.for_date(calendars.first.date).first.name %></div>
                   <% end %>
                 </div>
-              <% end %>
             </td>
           <% end %>
         </tr>

@@ -2,7 +2,7 @@
 <html lang="en" class="no-js">
   <head>
     <meta charset="utf-8">
-    <meta name="description" content="Stanford University Libraries' hours" />
+    <meta name="description" content="Stanford University Libraries' hours">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
 
     <%= title site: 'Library Hours', separator: '|', reverse: true %>
@@ -27,7 +27,7 @@
       function gtag(){dataLayer.push(arguments);}
       // To turn off debug mode, exclude the parameter altogether (cannot just set to false)
       // See https://support.google.com/analytics/answer/7201382?hl=en#zippy=%2Cgoogle-tag-websites
-      args = <%= Settings.analytics_debug %> ? {"debug_mode":true} : {};
+      args = <%= Settings.analytics_debug.to_json %> ? {"debug_mode":true} : {};
       gtag('js', new Date());
       gtag('config', 'G-B544ZKTH0M', args);
     </script>

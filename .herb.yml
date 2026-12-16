@@ -1,0 +1,7 @@
+linter:
+  enabled: true
+  rules:
+    erb-no-unused-expressions:
+      enabled: false
+    html-require-script-nonce:
+      enabled: false
