@@ -2,7 +2,7 @@
 
 <p>
   <strong>Attachment:</strong>
-  <%= link_to @spreadsheet.attachment_filename, @spreadsheet.attachment_id %> (<%= @spreadsheet.attachment_content_type %>; <%= number_to_human_size @spreadsheet.attachment_size %>)
+  <%= link_to @spreadsheet.attachment_filename, rails_blob_path(@spreadsheet.attachment, disposition: "attachment") %> (<%= @spreadsheet.attachment_content_type %>; <%= number_to_human_size @spreadsheet.attachment_size %>)
 </p>
 
 <p><strong>Locations:</strong></p>
