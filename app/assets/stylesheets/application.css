@@ -1,6 +1,7 @@
 @import url("variables.css");
 @import url("library_hours.css");
 @import url('global_alert.css');
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css") layer(framework);
 
 .dropdown-menu {
   h4 {

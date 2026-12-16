@@ -1,5 +1,14 @@
 .global-alert {
-  border: 1px solid var(--bs-global-alert-color);
-  margin: 0.625rem auto;
-  padding: 0.625rem;
+  --bs-alert-margin-bottom: 0;
+  --bs-alert-bg: rgba(var(--stanford-poppy-dark-rgb), 0.1);
+
+  border-top: var(--stanford-poppy-dark) solid 3px;
+
+  .alert-content {
+    max-width: 992px;
+    color: var(--stanford-poppy-dark);
+    .bi-x-lg {
+      vertical-align: -0.085em;
+    }
+  }
 }

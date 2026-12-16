@@ -69,6 +69,7 @@ gem 'global_alerts'
 gem 'tophat'
 gem 'recaptcha'
 gem 'rack-attack'
+gem 'view_component', '~> 4.0'
 
 gem 'importmap-rails', '~> 2.0'
 gem 'propshaft'
